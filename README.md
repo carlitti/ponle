@@ -1,0 +1,45 @@
+# Ponle by Carlitti
+
+Aplicación estática de selección musical con búsqueda en Spotify, autorización PKCE y creación de playlists privadas. Sin dependencias de compilación.
+
+## Ejecutar
+
+Desde `dist`, ejecutar `python3 -m http.server 4322 --bind 127.0.0.1`. Para probar OAuth local, registrar exactamente `http://127.0.0.1:4322/` como Redirect URI en la app de Spotify. Para la publicación, usar `https://carlitti-mixtape.sororidad-tesis.chatgpt.site/`.
+
+El Client ID es público. No añadir un Client Secret. Puede cambiarse en «Configurar conexión». El propietario necesita Premium; las cuentas de prueba deben estar autorizadas en Spotify Developers. Spotify puede limitar o rechazar acceso en modo desarrollo.
+
+## Comportamiento
+
+- Demo: catálogo local limitado, disponible solo para algunos estilos, identificados como tales; no se pueden guardar como si fueran resultados de Spotify.
+- Conexión: solo permiso `playlist-modify-private`. Tokens en sessionStorage; PKCE con state aleatorio, comprobación de state y vencimiento de diez minutos.
+- Selección: búsquedas por estilo específico, combinadas con artistas opcionales; filtro de época, límite adaptable de canciones por artista y eliminación de duplicados. Sin análisis de audio ni llamadas al endpoint de recomendaciones.
+- Spotify: `/search`, `POST /me/playlists` y `POST /playlists/{id}/items`, con máximo 50 canciones. Sin reproducción de audio.
+- Guardado: requiere pulsar Guardar. Evita envíos concurrentes y reintentos automáticos de escrituras. Si falla una escritura, se pide revisar Spotify antes de volver a crear; si se obtuvo la URL de la playlist, se ofrece el enlace aunque falle añadir canciones.
+- Cerrar conexión borra los tokens de la pestaña. Revocar permisos requiere eliminar la app desde Spotify.
+
+## Verificación
+
+`node --test tests/*.test.mjs` comprueba selección, filtros, integridad al reordenar, protección state y enlaces externos. La conexión y escritura reales requieren autorización del usuario en Spotify y deben verificarse con una playlist de prueba.
+
+Las fuentes usan Google Fonts; hay fuentes de sistema de respaldo. Las portadas reales de canciones se sirven desde Spotify. El diseño de la carátula de Ponle es ilustrativo y no se sube a Spotify.
+
+## Estilos para fiestas
+
+Veinte estilos agrupados en Para bailar, Pop y guitarras, y Electrónica y más. Incluye salsa, bachata, merengue, reguetón, cumbia, cumbia chilena, vallenato y urbano latino. Las búsquedas combinan el estilo y los artistas cuando se especifican ambos; no se eliminan filtros automáticamente si hay pocos resultados. La clasificación depende del catálogo de Spotify y no constituye un análisis musical de cada pista.
+
+### Búsqueda por artistas guía
+La prueba real mostró que el filtro genre de Spotify devolvía resultados escasos o inadecuados para salsa. Cada estilo ahora utiliza seis artistas representativos como guía. Los artistas del usuario tienen prioridad, pueden cruzar estilos y se combinan con la guía, hasta seis búsquedas. Se omiten pistas de menos de un minuto y se realizan como máximo doce llamadas de búsqueda por generación. No se garantiza la pertenencia estricta de cada pista al género.
+
+## Mezclas y reemplazos
+
+Hasta tres estilos y un principal configurable entre 40 % y 80 %. El resto se reparte por igual. La interfaz muestra el reparto real; si faltan candidatos en un estilo, completa con los otros seleccionados. Máximo seis búsquedas de artista y dos páginas por búsqueda (doce peticiones).
+
+«Otra» usa candidatos ya cargados del mismo estilo, conserva la posición y evita canciones descartadas. No modifica playlists que ya se guardaron. La selección evita IDs e ISRC duplicados y detecta títulos con sufijos de remasterización o edición; las versiones en vivo y remixes siguen siendo diferentes. La deduplicación por título es una heurística, no un reconocimiento de audio.
+
+## Repositorio y actualizaciones
+
+Repositorio privado: https://github.com/carlitti/ponle
+
+Editar los archivos de `dist`, ejecutar las pruebas y comprobar el flujo de la app antes de subir cambios. GitHub guarda el código; la publicación del sitio actual se gestiona por separado y no se actualiza automáticamente con cada push.
+
+No se incluye la configuración privada del alojamiento ni datos de sesiones. El Client ID de Spotify es público y no equivale al Client Secret.
