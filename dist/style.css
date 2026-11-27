@@ -9,3 +9,6 @@
 
 /* Ponle identity */
 img.brand-icon{display:block;width:34px;height:34px;border-radius:9px;background:none;object-fit:contain;padding:0}
+
+/* Requirements shown before connecting Spotify. */
+.connection-banner .spotify-requirement{display:block;max-width:740px;font-size:10px;line-height:1.7;margin-top:9px;color:#c5b5d4}.connection-banner .spotify-requirement strong{display:inline;font-size:inherit;color:#e0c9fb;font-weight:600}@media(max-width:760px){.connection-banner .spotify-requirement{font-size:10px}}

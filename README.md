@@ -43,3 +43,11 @@ Repositorio privado: https://github.com/carlitti/ponle
 Editar los archivos de `dist`, ejecutar las pruebas y comprobar el flujo de la app antes de subir cambios. GitHub guarda el código; la publicación del sitio actual se gestiona por separado y no se actualiza automáticamente con cada push.
 
 No se incluye la configuración privada del alojamiento ni datos de sesiones. El Client ID de Spotify es público y no equivale al Client Secret.
+
+## Requisitos de acceso
+
+El aviso anterior a la conexión distingue la demo sin cuenta del uso real: la cuenta propietaria de la app de Spotify Developers necesita Spotify Premium activo y cada cuenta de prueba debe estar autorizada. Tener Premium por sí solo no habilita a una cuenta no autorizada. Fuente: https://developer.spotify.com/documentation/web-api/concepts/quota-modes
+
+## Publicación en Cloudflare Pages
+
+Seleccionar el repositorio privado `carlitti/ponle`, rama `main`, sin framework, sin comando de compilación y con `dist` como directorio de salida. La URL final se debe registrar exactamente, incluida la barra final, en Redirect URIs de la app de Spotify Developers. Repetir ese registro al añadir un dominio como `ponle.carlitti.cl`. Publicar la web no amplía el acceso permitido por Spotify. No añadir Client Secret.
