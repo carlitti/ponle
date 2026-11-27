@@ -4,7 +4,7 @@ Aplicación estática de selección musical con búsqueda en Spotify, autorizaci
 
 ## Ejecutar
 
-Desde `dist`, ejecutar `python3 -m http.server 4322 --bind 127.0.0.1`. Para probar OAuth local, registrar exactamente `http://127.0.0.1:4322/` como Redirect URI en la app de Spotify. Para la publicación, usar `https://carlitti-mixtape.sororidad-tesis.chatgpt.site/`.
+Desde `dist`, ejecutar `python3 -m http.server 4322 --bind 127.0.0.1`. Para probar OAuth local, registrar exactamente `http://127.0.0.1:4322/` como Redirect URI en la app de Spotify. Para la publicación pública, usar `https://carlitti-ponle.pages.dev/`. La vista anterior permanece en `https://carlitti-mixtape.sororidad-tesis.chatgpt.site/`.
 
 El Client ID es público. No añadir un Client Secret. Puede cambiarse en «Configurar conexión». El propietario necesita Premium; las cuentas de prueba deben estar autorizadas en Spotify Developers. Spotify puede limitar o rechazar acceso en modo desarrollo.
 
@@ -40,7 +40,7 @@ Hasta tres estilos y un principal configurable entre 40 % y 80 %. El resto se re
 
 Repositorio privado: https://github.com/carlitti/ponle
 
-Editar los archivos de `dist`, ejecutar las pruebas y comprobar el flujo de la app antes de subir cambios. GitHub guarda el código; la publicación del sitio actual se gestiona por separado y no se actualiza automáticamente con cada push.
+Editar los archivos de `dist`, ejecutar las pruebas y comprobar el flujo de la app antes de subir cambios. Cloudflare Pages está conectado a este repositorio: cada cambio en `main` inicia una nueva publicación de la web pública.
 
 No se incluye la configuración privada del alojamiento ni datos de sesiones. El Client ID de Spotify es público y no equivale al Client Secret.
 
@@ -51,3 +51,12 @@ El aviso anterior a la conexión distingue la demo sin cuenta del uso real: la c
 ## Publicación en Cloudflare Pages
 
 Seleccionar el repositorio privado `carlitti/ponle`, rama `main`, sin framework, sin comando de compilación y con `dist` como directorio de salida. La URL final se debe registrar exactamente, incluida la barra final, en Redirect URIs de la app de Spotify Developers. Repetir ese registro al añadir un dominio como `ponle.carlitti.cl`. Publicar la web no amplía el acceso permitido por Spotify. No añadir Client Secret.
+
+## Despliegue activo
+
+- URL pública: https://carlitti-ponle.pages.dev/
+- Cloudflare Pages: proyecto `carlitti-ponle`.
+- Rama de producción: `main`.
+- Framework: ninguno; sin compilación; carpeta de salida: `dist`.
+- La dirección de retorno de Spotify para este despliegue es exactamente `https://carlitti-ponle.pages.dev/`.
+- Al configurar un dominio propio hay que registrar también su dirección de retorno en Spotify.
