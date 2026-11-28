@@ -60,3 +60,7 @@ Seleccionar el repositorio privado `carlitti/ponle`, rama `main`, sin framework,
 - Framework: ninguno; sin compilación; carpeta de salida: `dist`.
 - La dirección de retorno de Spotify para este despliegue es exactamente `https://carlitti-ponle.pages.dev/`.
 - Al configurar un dominio propio hay que registrar también su dirección de retorno en Spotify.
+
+## Dominio propio
+
+Ponle está disponible en https://ponle.carlitti.cl/. Su dirección de retorno `https://ponle.carlitti.cl/` está registrada en Spotify, conservando las anteriores. DNS de Cloudflare: CNAME `ponle` a `carlitti-ponle.pages.dev`. El enlace a Carlitti lleva a https://carlitti.cl/.
