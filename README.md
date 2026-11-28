@@ -38,7 +38,7 @@ Hasta tres estilos y un principal configurable entre 40 % y 80 %. El resto se re
 
 ## Repositorio y actualizaciones
 
-Repositorio privado: https://github.com/carlitti/ponle
+Repositorio público: https://github.com/carlitti/ponle
 
 Editar los archivos de `dist`, ejecutar las pruebas y comprobar el flujo de la app antes de subir cambios. Cloudflare Pages está conectado a este repositorio: cada cambio en `main` inicia una nueva publicación de la web pública.
 
@@ -50,7 +50,7 @@ El aviso anterior a la conexión distingue la demo sin cuenta del uso real: la c
 
 ## Publicación en Cloudflare Pages
 
-Seleccionar el repositorio privado `carlitti/ponle`, rama `main`, sin framework, sin comando de compilación y con `dist` como directorio de salida. La URL final se debe registrar exactamente, incluida la barra final, en Redirect URIs de la app de Spotify Developers. Repetir ese registro al añadir un dominio como `ponle.carlitti.cl`. Publicar la web no amplía el acceso permitido por Spotify. No añadir Client Secret.
+Seleccionar el repositorio `carlitti/ponle`, rama `main`, sin framework, sin comando de compilación y con `dist` como directorio de salida. La URL final se debe registrar exactamente, incluida la barra final, en Redirect URIs de la app de Spotify Developers. Repetir ese registro al añadir un dominio como `ponle.carlitti.cl`. Publicar la web no amplía el acceso permitido por Spotify. No añadir Client Secret.
 
 ## Despliegue activo
 
